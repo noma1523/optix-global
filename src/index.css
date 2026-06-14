@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 213 55% 10%;
+
+    --card: 210 25% 96%;
+    --card-foreground: 213 55% 10%;
+
+    --popover: 210 20% 98%;
+    --popover-foreground: 213 55% 10%;
+
+    --primary: 215 50% 18%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 210 15% 93%;
+    --secondary-foreground: 215 50% 18%;
+
+    --muted: 210 12% 94%;
+    --muted-foreground: 213 10% 50%;
+
+    --accent: 43 55% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 18% 90%;
+    --input: 210 18% 90%;
+    --ring: 215 50% 18%;
+
+    --radius: 0rem;
+
+    --sidebar-background: 215 50% 14%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 43 55% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 50% 18%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 213 45% 18%;
+    --sidebar-ring: 43 55% 35%;
+
+    /* Brand aurora (royal blue · cyan · indigo) — blue is the dominant hue.
+       NB: var names kept for stability; --aurora-gold now holds the blue. */
+    --aurora-gold: 214 92% 60%;
+    --aurora-cyan: 190 95% 56%;
+    --aurora-violet: 245 82% 66%;
+  }
+
+  /* ───────────────────────────────────────────────
+     OBSIDIAN AURORA — dark futuristic theme
+     Scoped via `.dark` (applied to the homepage shell).
+     ─────────────────────────────────────────────── */
+  .dark {
+    --background: 224 47% 5%;
+    --foreground: 213 31% 94%;
+
+    --card: 222 42% 8%;
+    --card-foreground: 213 31% 94%;
+
+    --popover: 224 47% 7%;
+    --popover-foreground: 213 31% 94%;
+
+    --primary: 214 52% 13%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 222 30% 13%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 222 26% 14%;
+    --muted-foreground: 215 18% 64%;
+
+    --accent: 214 92% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 28% 18%;
+    --input: 215 28% 18%;
+    --ring: 214 92% 58%;
+
+    --radius: 0.875rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+
+  /* On the dark futuristic shell, headings switch to the technical display face */
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--accent) / 0.35);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent) / 0.6);
+}
+
+/* Subtle grid pattern */
+.pattern-grid {
+  background-image:
+    linear-gradient(hsl(var(--primary) / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.gold-accent {
+  box-shadow: 0 4px 20px hsl(var(--accent) / 0.15);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
+}
+
+/* ───────────────────────────────────────────────
+   FUTURISTIC UTILITIES (Obsidian Aurora)
+   ─────────────────────────────────────────────── */
+
+/* Glassmorphism surfaces */
+.glass {
+  background: hsl(var(--foreground) / 0.035);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid hsl(var(--foreground) / 0.08);
+}
+.glass-strong {
+  background: hsl(var(--foreground) / 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsl(var(--foreground) / 0.10);
+}
+
+/* Hairline gradient frame that lights up on hover (set position: relative on host) */
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, hsl(var(--accent) / 0.5), transparent 40%, transparent 60%, hsl(var(--aurora-cyan) / 0.4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.glow-border:hover::after {
+  opacity: 1;
+}
+
+/* Animated gradient text */
+.text-aurora {
+  background: linear-gradient(110deg,
+    hsl(var(--aurora-gold)),
+    hsl(var(--aurora-cyan)) 45%,
+    hsl(var(--aurora-violet)) 70%,
+    hsl(var(--aurora-gold)));
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: gradient-pan 7s linear infinite;
+}
+.text-brand {
+  background: linear-gradient(120deg, hsl(var(--accent)), hsl(192 95% 72%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Glow shadows */
+.glow-gold { box-shadow: 0 0 50px -12px hsl(var(--accent) / 0.55); }
+.glow-cyan { box-shadow: 0 0 50px -12px hsl(var(--aurora-cyan) / 0.45); }
+
+/* Grid that fades out at the edges via radial mask */
+.grid-fade {
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+}
+
+/* Fine film-grain / noise overlay for depth */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Tech particle animation (kept for legacy TechParticles on other pages) */
+@keyframes float-up {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+.tech-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: hsl(var(--accent) / 0.5);
+  border-radius: 50%;
+  animation: float-up linear infinite;
+}
+
+.tech-dot {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: hsl(var(--primary) / 0.15);
+  border-radius: 50%;
+  animation: pulse-dot 3s ease-in-out infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: hsl(var(--accent) / 0.4);
+  border-radius: 50%;
+  animation: orbit linear infinite;
+}
+
+/* Aurora / motion keyframes */
+@keyframes gradient-pan {
+  to { background-position: 220% center; }
+}
+@keyframes aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  33%  { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.08); }
+  66%  { transform: translate3d(-3%, 4%, 0) rotate(-6deg) scale(0.96); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-aurora { animation: none; }
+}
