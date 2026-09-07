@@ -1,3 +1,7 @@
+# Évolution hébergement indépendant
+
+Connexion email/mot de passe et sessions propres à Optix implémentées et testées. Publication Render préparée, à confirmer par un déploiement réussi. Pas de MFA natif ni de réinitialisation par email automatisée dans cette version. Les limitations métier ci-dessous restent applicables. Les mentions de Sites/D1/R2 décrivent la version initiale remplacée par Node/SQLite/disque persistant.
+
 # Couverture fonctionnelle honnête
 
 | Besoin | État |

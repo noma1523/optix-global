@@ -1,5 +1,5 @@
-import {env} from 'cloudflare:workers';
-export const runtime=()=>env as any;
+import {nodeRuntime} from './node-runtime.mjs';
+export const runtime=()=>nodeRuntime() as any;
 export const db=()=>{if(!runtime().DB)throw Error('Base de données indisponible');return runtime().DB};
 export async function list(owner:string,kind:string){const r=await db().prepare('SELECT * FROM records WHERE owner=? AND kind=? ORDER BY created_at DESC').bind(owner,kind).all();return r.results.map(unpack)}
 export function unpack(r:any){return {...JSON.parse(r.data),id:r.id,version:r.version,createdAt:r.created_at,updatedAt:r.updated_at}}

@@ -1,3 +1,11 @@
+# Architecture actuelle : hébergement indépendant
+
+Next.js / React / TypeScript sur Node 22. Better Auth remplace les sessions ChatGPT. SQLite WAL via better-sqlite3 et fichiers sur volume persistant remplacent D1/R2, avec conservation des requêtes métier préparées et transactions. Une seule instance ; pas de serveur ChatGPT ni de Cloudflare Worker requis. Voir DEPLOYMENT.md.
+
+## Référence historique de la première version
+
+La description ci-dessous documente le déploiement initial Sites, conservée pour comprendre la migration ; ses liaisons et son authentification ne sont plus utilisées par cette branche.
+
 # Architecture Optix Global
 
 ## Périmètre livré

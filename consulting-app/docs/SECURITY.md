@@ -2,8 +2,8 @@
 
 ## Contrôles implémentés
 
-- Site propriétaire privé, identité ChatGPT et sessions gérées par la plateforme.
-- MFA dépendant de la configuration du compte ChatGPT ; l’application ne force pas une politique MFA d’équipe et ne propose pas son propre enrollment MFA.
+- Identité email/mot de passe Better Auth, inscriptions publiques désactivées et comptes provisionnés côté serveur.
+- Sessions serveur révocables (8 heures), cookies HttpOnly, Secure en HTTPS et SameSite. MFA propre à Optix restant à ajouter avant généralisation.
 - Rôles et autorisations vérifiés sur le serveur pour les écritures.
 - Filtrage de l’espace dans les requêtes et du client dans la récupération documentaire.
 - Requêtes préparées, Zod, encodage React, pas d’exécution HTML des documents.
@@ -25,13 +25,13 @@
 | Finance | non | non | oui | non | non | non |
 | Lecture seule | non | non | non | non | non | non |
 
-Dans cette version, les membres autorisés de l’espace lisent les dossiers de l’espace. L’isolation stricte par affectation individuelle de projet et les masques de lecture Finance sont à ajouter avant une ouverture large. Le site reste privé au propriétaire à la livraison. Enregistrer un membre dans l’application ne lui donne pas accès au site et n’envoie pas d’invitation.
+Dans cette version, les membres autorisés de l’espace lisent les dossiers de l’espace. L’isolation stricte par affectation individuelle de projet et les masques de lecture Finance sont à ajouter avant une ouverture large. Le déploiement indépendant initialise uniquement le compte propriétaire. Enregistrer un membre dans l’application ne crée pas son compte de connexion et n’envoie pas d’invitation. Utiliser le script de provisionnement serveur.
 
 ## Sauvegardes
 
-Export JSON manuel dans Paramètres. Les originaux R2 se téléchargent individuellement. Cet export ne constitue pas une sauvegarde automatique complète ni un mécanisme de restauration vérifié.
+Export JSON manuel dans Paramètres. Les originaux sur disque se téléchargent individuellement. Cet export ne constitue pas une sauvegarde automatique complète ni un mécanisme de restauration vérifié.
 
-Pour l’exploitation : configurer une sauvegarde D1 et R2 indépendante, définir RPO/RTO avec Optix, tester une restauration isolée, puis documenter le résultat. Sauvegarder la clé maître séparément ; sa perte rend les clés fournisseur chiffrées inutilisables et impose leur remplacement. Aucune restauration ne doit écraser une base de production sans vérification et autorisation.
+Pour l’exploitation : configurer une sauvegarde SQLite et documents indépendante, définir RPO/RTO avec Optix, tester une restauration isolée, puis documenter le résultat. Sauvegarder la clé maître séparément ; sa perte rend les clés fournisseur chiffrées inutilisables et impose leur remplacement. Aucune restauration ne doit écraser une base de production sans vérification et autorisation.
 
 ## Points à traiter avant généralisation
 

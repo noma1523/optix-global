@@ -1,0 +1,35 @@
+# This file is also placed at the GitHub repository root.
+services:
+  - type: web
+    name: optix-consulting
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    branch: optix-consulting-workspace
+    rootDir: consulting-app
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    numInstances: 1
+    disk:
+      name: optix-data
+      mountPath: /var/data/optix
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: OPTIX_DATA_DIR
+        value: /var/data/optix
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: OPTIX_ENCRYPTION_KEY
+        generateValue: true
+      - key: OPTIX_OWNER_EMAIL
+        sync: false
+      - key: OPTIX_INITIAL_PASSWORD
+        sync: false

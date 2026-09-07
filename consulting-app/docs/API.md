@@ -1,3 +1,7 @@
+# Authentification actuelle
+
+Les API exigent une session Better Auth. Les anciens en-têtes d’identité ChatGPT sont ignorés. `/api/auth/*` gère la connexion et la déconnexion ; `/login` est public, `/` redirige les visiteurs non connectés. Les permissions métier restent contrôlées côté serveur.
+
 # API et règles métier
 
 Toutes les requêtes passent par `/api/optix`. Les identités ne viennent jamais du JSON envoyé par le navigateur : elles proviennent des en-têtes injectés par la plateforme. Un accès direct au Worker en dehors du dispatcher ne doit pas être exposé.

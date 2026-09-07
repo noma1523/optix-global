@@ -4,20 +4,25 @@ Plateforme interne de diagnostic, chiffrage et pilotage des missions Optix Globa
 
 Le site vitrine existant reste indépendant. Dans le dépôt GitHub, cette application est livrée sous `consulting-app/` sur une branche dédiée.
 
-## Démarrer
+## Hébergement indépendant
+
+Cette branche est préparée pour Render : Next.js / Node, connexion Optix par email et mot de passe avec Better Auth, SQLite et documents sur disque persistant. Aucun compte ChatGPT n’est nécessaire pour ouvrir cette version une fois déployée. Le plan de publication est dans `render.yaml` ; écrire ce fichier ne crée pas encore le service.
+
+[Déployer cette branche sur Render](https://render.com/deploy?repo=https://github.com/noma1523/optix-global/tree/optix-consulting-workspace) — vérifier le coût des ressources puis renseigner les identifiants initiaux dans Render.
+
+## Démarrer localement
 
 Node >= 22.13, npm. Depuis le dossier application :
 
 ```sh
 npm ci
+cp .env.example .env
+# Compléter les valeurs dans .env (secrets aléatoires et identifiants locaux)
+node --env-file=.env scripts/initialize.mjs
 npm run dev
 ```
 
-L’hébergement Sites utilise les scripts de build inclus et les liaisons `DB` / `BUCKET`. L’authentification est fournie par le dispatcher ChatGPT en production : un serveur local nu n’invente pas d’utilisateur authentifié. Pour des tests d’intégration locaux, injecter une identité fictive uniquement dans un harness de test indépendant, jamais dans le Worker de production.
-
-## Configuration serveur
-
-Voir `.env.example`. Configurer `OPTIX_OWNER_EMAIL` pour le propriétaire initial et `OPTIX_ENCRYPTION_KEY` (32 octets aléatoires encodés base64) comme secrets d’hébergement. Ne jamais les committer. Après connexion, le propriétaire peut saisir une clé API OpenAI dans Paramètres ; elle est chiffrée et n’est pas renvoyée au navigateur. Une variable `OPENAI_API_KEY` peut aussi être fournie directement.
+Voir [Déploiement](docs/DEPLOYMENT.md) pour le disque persistant, la configuration Render et la création du propriétaire. Les inscriptions publiques sont désactivées. Ne jamais committer de mots de passe, clés ou bases de données.
 
 Sans clé API, le diagnostic utilise des procédures méthodologiques explicites. Il ne prétend pas fournir une analyse générative ni une vérification externe.
 
@@ -48,7 +53,7 @@ Le bouton « Charger la démonstration » crée trois sociétés fictives, neuf 
 ## Vérifier
 
 ```sh
-node --test tests/optix.test.mjs
+npm test
 npx tsc --noEmit
 npm run build
 ```
